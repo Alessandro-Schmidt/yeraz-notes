@@ -82,6 +82,24 @@ Line 2's metadata, only when it helps: `cover` (an image on top), `coverPosition
 - A diagram beats a long description of a process, a table a long comparison, an equation words for a formula.
 - Never touch `.yeraz.json`, other notes' text or `assets/` you didn't add, unless asked. Adding a mention of the new hub to its parent note is fine: say so.
 
+## 5b. Every note ends with a video, a bibliography and its sources
+
+Search the web for these; **never invent a link, a title or an author**. Open every link you
+cite and confirm it exists and says what you claim; drop it if you can't.
+
+- **The best video on the note's subject**, as a paragraph that is only its YouTube link, so it
+  plays in place: the clearest explanation from a reputable source (a university lecture, a known
+  teacher, the author of the idea), at the right level, recent enough. Add `?t=` to start at the
+  part that matters. One line above it says why this one (`Lecture by …, 18 min, covers …`). If no
+  video is good enough, write none rather than a weak one.
+- `## 📚 Bibliography`: two to five books, papers or courses to go deeper, best first, each with
+  author, title, year and one line on what it gives (`- Lehninger, *Principles of Biochemistry*, 2021: chapter 16, the cycle step by step`).
+  Link the ones that are free online.
+- `## 🔗 Sources`: every resource the note's text relies on (pages, papers, the video), as a list
+  of titled links with their site and, where known, author and date. Cite them in the text with
+  footnotes (`[^1]`) where a claim comes from one source. A hub may gather its sub-notes' main
+  sources instead of repeating them all.
+
 ## 6. Save and report
 
 - If the `yeraz` CLI is at hand (a clone of Yeraz, `npm run yeraz -- check <folder>`), run it to catch broken links and bad titles.

@@ -1,0 +1,90 @@
+---
+name: yeraz-notes
+description: Take notes on a topic in Yeraz, as many small linked notes rather than one long page, using everything Yeraz draws (@ mentions that become threads on the map, YouTube players, math, Mermaid diagrams, callouts, tables, tasks, toggles, footnotes, images, PDFs). Use when the person runs /yeraz-notes, or asks to take, write or file notes about something "in Yeraz" or under one of their Yeraz projects, Families or subtrees. Arguments are the topic, then where it goes, e.g. "/yeraz-notes the Krebs cycle in Biology/Metabolism".
+---
+
+# Take notes in Yeraz
+
+Yeraz keeps notes as Markdown files in the person's own GitHub repositories (or a folder on
+their device) and draws them as a map: every note is a node, every link between notes a
+thread. Good notes here are **many small notes, well connected**, because that is what makes
+the map worth looking at. Your job is to turn a topic into that shape.
+
+## 1. Read the request
+
+`/yeraz-notes <topic> in|under <where>`. *Where* is one of:
+
+- a **Family** (a repository or folder with `.yeraz.json` at its root): the notes go in as a new Tree,
+- a **Tree or subtree** inside one (`Biology`, `Biology/Metabolism`, or a note such as `Biology/cell.md`): the notes go under it,
+- nothing: ask which Family, and suggest the Tree that already fits best.
+
+Find the Family: a folder the person names or you are in; otherwise `gh repo list --limit 200`,
+find the repository whose `.yeraz.json` matches, and `gh repo clone` it. If `.yeraz.json` has
+`"root": "notes"`, every path below starts inside `notes/`. Read the Family's `CLAUDE.md` if it
+has one, and look at the target subtree (titles, emojis, how long its notes are) so the new
+notes match what is there. Search for notes that already cover parts of the topic: link to
+them, never duplicate them.
+
+## 2. Plan the notes before writing
+
+Split the topic into **concepts, one note each**: a definition, a mechanism, a person, a
+theorem, an example, a tool. A note should be readable in a minute; if a section could be
+linked to from somewhere else, it is its own note. Then:
+
+- one **hub note** for the topic, a short overview whose list @-mentions every part,
+- **sub-notes** under it for its parts (`krebs-cycle.md` + `krebs-cycle/citrate.md`),
+- **threads** wherever one concept uses another, across Trees too: that is the map's value,
+- **ghosts** for concepts worth a note later: link to a path that doesn't exist yet; the map shows it as a note to write.
+
+Show the plan (titles with emojis, where each goes, the links) in a few lines, then write.
+For a small topic, write straight away.
+
+## 3. The format (keep to it exactly, or the map breaks)
+
+- A note is a `.md` file. **Line 1 is its title**, with an emoji that says what it is about: `# 🔐 Keycloak`. Same kind of note, same emoji.
+- Line 2 is empty or the metadata comment `<!-- yeraz {...} -->`; never write text on it.
+- File names are short kebab-case and never change; the title can.
+- **Sub-notes** live in a folder named like the note, beside it: `keycloak.md` + `keycloak/realms.md`.
+- A folder without a same-named `.md` is a branch; its text goes in its `README.md` (line 1 is the branch's title).
+- Files and images go in `/assets/`. Write UTF-8 without a BOM (on Windows PowerShell 5.1, pass `-Encoding utf8`, or use your file tools).
+
+## 4. Everything Yeraz draws: use it where it helps
+
+| What | Write | Use for |
+|---|---|---|
+| **@ mention / thread** | `[Citrate](/biology/krebs-cycle/citrate.md)`, a root-relative path | every reference to another note: a chip in the text, a thread on the map (in the app the person types `@`) |
+| Ghost | a link to a note that doesn't exist yet | a concept to write later |
+| **YouTube** | a paragraph (or list item) that is only the link: `https://youtu.be/ID?t=90` | a lecture or demo, played in place, from that second |
+| **Math** | `$E = mc^2$` inline, `$$ … $$` on their own lines (KaTeX) | formulas, derivations |
+| **Diagram** | a ` ```mermaid ` fence | processes, cycles, sequences, hierarchies |
+| Code | a fence with its language | snippets, commands |
+| **Callout** | `> [!NOTE]` (or `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`) as the quote's first line | the key idea, a pitfall, an exam tip |
+| Toggle | `<details><summary>Proof</summary>` … `</details>`, each its own paragraph | proofs, answers, long asides |
+| Table | a GitHub table | comparisons |
+| Tasks | `- [ ] read chapter 4` | things to do or study |
+| Footnote | `text[^1]` … `[^1]: source` | sources, side remarks |
+| Image | `![Cycle](/assets/krebs.png "width=60%")`, the width a % of the column | figures; ask before downloading any |
+| PDF, video | a paragraph that is only `[Paper](/assets/paper.pdf)` or a `/assets/*.mp4` link (subtitles `talk.en.vtt` beside it) | opens or plays in place |
+| Repository card | a paragraph that is only a link to a GitHub repository | a project |
+| Bookmark | a paragraph that is only a titled link, `[MDN: fetch](https://…)` | a page to come back to |
+| Drawing | an `.ink.svg` in `/assets/` | the person draws it in the app: suggest one, never hand-write it |
+| Template | `.yeraz/templates/*.md`, with `{{title}}`, `{{date}}`, `{{tree}}` | if the Family has one for this kind of note, start from it |
+
+Line 2's metadata, only when it helps: `cover` (an image on top), `coverPosition`,
+`coverAspect` (`slim`, `tall`, `"W:H"`), `icon` (an image instead of the emoji),
+`collapsed: true` (a big hub's children folded on the map), `hidden: true`.
+
+## 5. Write well
+
+- Short notes, one idea each. Link instead of repeating.
+- The person's words and voice when they gave any; plain, exact sentences otherwise. No filler, no opinions presented as facts.
+- Open each note with one or two sentences that say what it is, so its preview reads well on the map.
+- A diagram beats a long description of a process, a table a long comparison, an equation words for a formula.
+- Never touch `.yeraz.json`, other notes' text or `assets/` you didn't add, unless asked. Adding a mention of the new hub to its parent note is fine: say so.
+
+## 6. Save and report
+
+- If the `yeraz` CLI is at hand (a clone of Yeraz, `npm run yeraz -- check <folder>`), run it to catch broken links and bad titles.
+- A GitHub Family: commit with a message naming the topic and push; ask first if the branch isn't the default one. Yeraz shows it on Refresh.
+- A folder Family: the files are already where Yeraz reads them.
+- Report the hub, the notes written, the threads to existing notes, and the ghosts left to write.

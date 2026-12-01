@@ -31,7 +31,9 @@ Split the topic into **concepts, one note each**: a definition, a mechanism, a p
 theorem, an example, a tool. A note should be readable in a minute; if a section could be
 linked to from somewhere else, it is its own note. Then:
 
-- one **hub note** for the topic, a short overview whose list @-mentions every part,
+- one **hub note** for the topic, a short overview whose list @-mentions every part, and a
+  **concept map**: a ` ```mermaid ` `flowchart` of how the parts connect (nodes named like the notes),
+  the big picture before the detail,
 - **sub-notes** under it for its parts (`krebs-cycle.md` + `krebs-cycle/citrate.md`),
 - **threads** wherever one concept uses another, across Trees too: that is the map's value,
 - **ghosts** for concepts worth a note later: link to a path that doesn't exist yet; the map shows it as a note to write.
@@ -79,14 +81,15 @@ Line 2's metadata, only when it helps: `cover` (an image on top), `coverPosition
 
 - Short notes, one idea each. Link instead of repeating.
 - The person's words and voice when they gave any; plain, exact sentences otherwise. No filler, no opinions presented as facts.
-- Open each note with one or two sentences that say what it is, so its preview reads well on the map.
+- Open each note (after the cover's line 2) with its **one-line summary**, the whole idea in one sentence: `> [!TIP]` then the sentence. It is what the note's preview shows on the map.
+- Where you have a real point of view (what matters most, what's overrated, how you'd learn it, where sources disagree), add **Claude's take** near the end: `> [!NOTE]` with first line `**Claude's take:**`. Keep it short, argued, and only there: everything outside it stays factual and sourced.
 - A diagram beats a long description of a process, a table a long comparison, an equation words for a formula.
 - Never touch `.yeraz.json`, other notes' text or `assets/` you didn't add, unless asked. Adding a mention of the new hub to its parent note is fine: say so.
 
 ## 5b. Every note ends with a video, a bibliography and its sources
 
-Search the web for these; **never invent a link, a title or an author**. Open every link you
-cite and confirm it exists and says what you claim; drop it if you can't.
+Search the web for these; **never invent a link, a title or an author**. Check every link you
+cite exists (cheaply, see §7) and drop it if it doesn't; read a page only when the note uses what it says.
 
 - **The best video on the note's subject**, as a paragraph that is only its YouTube link, so it
   plays in place: the clearest explanation from a reputable source (a university lecture, a known
@@ -107,3 +110,14 @@ cite and confirm it exists and says what you claim; drop it if you can't.
 - A GitHub Family: commit with a message naming the topic and push; ask first if the branch isn't the default one. Yeraz shows it on Refresh.
 - A folder Family: the files are already where Yeraz reads them.
 - Report the hub, the notes written, the threads to existing notes, and the ghosts left to write.
+
+## 7. Work lean: fewest tool calls, least read
+
+Every tool call re-sends the whole conversation, and every file or page read stays in it. So:
+
+- **Look, don't read.** List the Family with one command (`git ls-files`, or `gh api repos/O/R/git/trees/HEAD?recursive=1 --jq '.tree[].path'` with no clone) and read only line 1 of the notes in the target subtree (`head -n1`). Open a full note only to link into it precisely. Clone with `--depth 1 --filter=blob:none`.
+- **Search in parallel, once.** Send all web searches for the topic in a single turn (videos, books, sources for every note together); answer from the results' snippets, and fetch a page only when the note's facts depend on it.
+- **Check links in one script**, not one by one: `curl -s -o /dev/null -w '%{http_code} %{url}\n'` over the list; for a video, `https://www.youtube.com/oembed?url=<video>` returns its title and channel, or 404 when it's gone. Download every cover in the same script.
+- **Write every note in one call**: one script with a heredoc per file (or several file writes in one turn), then `check`, commit and push in a single command. Never re-read a file you just wrote.
+- **Plan in your head** for up to ~8 notes; show the plan only for bigger topics.
+- **Report in a few lines**: the hub's path, the notes' titles, the ghosts. Don't repeat the notes' content back.

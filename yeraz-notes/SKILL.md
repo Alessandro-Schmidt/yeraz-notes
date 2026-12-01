@@ -57,7 +57,7 @@ For a small topic, write straight away.
 |---|---|---|
 | **@ mention / thread** | `[Citrate](/biology/krebs-cycle/citrate.md)`, a root-relative path | every reference to another note: a chip in the text, a thread on the map (in the app the person types `@`) |
 | Ghost | a link to a note that doesn't exist yet | a concept to write later |
-| **YouTube** | an iframe alone on its line, as YouTube's Share › Embed gives it: `<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ID?start=90" title="…" allowfullscreen></iframe>` | a lecture or demo, played in place, from that second |
+| **YouTube** | an iframe alone on its line, as YouTube's Share › Embed gives it: `<iframe width="560" height="315" src="https://www.youtube.com/embed/ID?start=90" title="…" allowfullscreen></iframe>` | a lecture or demo, played in place, from that second |
 | **Math** | `$E = mc^2$` inline, `$$ … $$` on their own lines (KaTeX) | formulas, derivations |
 | **Diagram** | a ` ```mermaid ` fence | processes, cycles, sequences, hierarchies |
 | Code | a fence with its language | snippets, commands |
@@ -94,7 +94,7 @@ cite exists (cheaply, see §7) and drop it if it doesn't; read a page only when 
 - **The best video on the note's subject**, as a YouTube iframe on a line of its own, blank lines
   around it (see the table in §4), so it plays in place: the clearest explanation from a reputable
   source (a university lecture, a known teacher, the author of the idea), at the right level, recent
-  enough. Add `?start=<seconds>` to start at the part that matters. Never a video from elsewhere
+  enough. The host must be `www.youtube.com/embed/`: Yeraz leaves a `youtube-nocookie.com` iframe as plain text. Add `?start=<seconds>` to start at the part that matters. Never a video from elsewhere
   as an iframe: only YouTube plays; anything else is a titled link. One line above it says why this one (`Lecture by …, 18 min, covers …`). If no
   video is good enough, write none rather than a weak one.
 - `## 📚 Bibliography`: two to five books, papers or courses to go deeper, best first, each with

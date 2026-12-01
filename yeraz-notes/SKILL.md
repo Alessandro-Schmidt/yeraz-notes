@@ -41,8 +41,9 @@ For a small topic, write straight away.
 
 ## 3. The format (keep to it exactly, or the map breaks)
 
-- A note is a `.md` file. **Line 1 is its title**, with an emoji that says what it is about: `# 🔐 Keycloak`. Same kind of note, same emoji.
-- Line 2 is empty or the metadata comment `<!-- yeraz {...} -->`; never write text on it.
+- A note is a `.md` file. **Line 1 is its title**, with an emoji that says what it is about: `# 🔐 Keycloak`. **Every note gets an emoji of its own**: the most specific one for its subject, different from its siblings' and its parent's, so each note is recognisable on the map at a glance.
+- **Every note gets a cover** on line 2: `<!-- yeraz {"cover":"/assets/krebs-cycle-cover.jpg"} -->`. Choose a picture of the subject itself (not a generic stock image), freely licensed (Wikimedia Commons, Unsplash, Pexels, public-domain archives), landscape, sharp at about 1500 px wide. Download it into `/assets/` named after the note, so it can't break later, and credit it (author, licence, link) under the note's Sources. Set `coverPosition` (% from the top) when the subject isn't in the middle. Siblings get different covers.
+- Line 2 holds only that metadata comment; never write text on it.
 - File names are short kebab-case and never change; the title can.
 - **Sub-notes** live in a folder named like the note, beside it: `keycloak.md` + `keycloak/realms.md`.
 - A folder without a same-named `.md` is a branch; its text goes in its `README.md` (line 1 is the branch's title).

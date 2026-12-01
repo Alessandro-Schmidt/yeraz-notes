@@ -106,7 +106,8 @@ cite exists (cheaply, see §7) and drop it if it doesn't; read a page only when 
 
 ## 6. Save and report
 
-- If the `yeraz` CLI is at hand (a clone of Yeraz, `npm run yeraz -- check <folder>`), run it to catch broken links and bad titles.
+- If the `yeraz` CLI is at hand (a clone of Yeraz: `npm run -s yeraz -- check --dir <family folder>`), run it to catch broken links and bad titles; filter its output to the new notes' paths. Ghost warnings for links you meant as ghosts are fine.
+- Stage only the files you added, by path, and look at `git diff --cached --stat` before committing.
 - A GitHub Family: commit with a message naming the topic and push; ask first if the branch isn't the default one. Yeraz shows it on Refresh.
 - A folder Family: the files are already where Yeraz reads them.
 - Report the hub, the notes written, the threads to existing notes, and the ghosts left to write.
@@ -115,9 +116,10 @@ cite exists (cheaply, see §7) and drop it if it doesn't; read a page only when 
 
 Every tool call re-sends the whole conversation, and every file or page read stays in it. So:
 
-- **Look, don't read.** List the Family with one command (`git ls-files`, or `gh api repos/O/R/git/trees/HEAD?recursive=1 --jq '.tree[].path'` with no clone) and read only line 1 of the notes in the target subtree (`head -n1`). Open a full note only to link into it precisely. Clone with `--depth 1 --filter=blob:none`.
+- **Look, don't read.** List the Family with one command (`git ls-files`, or `gh api repos/O/R/git/trees/HEAD?recursive=1 --jq '.tree[].path'` with no clone), always filtered and capped: only the target's direct children and a grep for the topic's words, never a whole subtree printed. Read only line 1 of the notes you need (`head -n1`). Open a full note only to link into it precisely. Clone with `--depth 1 --filter=blob:none`.
 - **Search in parallel, once.** Send all web searches for the topic in a single turn (videos, books, sources for every note together); answer from the results' snippets, and fetch a page only when the note's facts depend on it.
-- **Check links in one script**, not one by one: `curl -s -o /dev/null -w '%{http_code} %{url}\n'` over the list; for a video, `https://www.youtube.com/oembed?url=<video>` returns its title and channel, or 404 when it's gone. Download every cover in the same script.
+- **Check links in one script**, not one by one: `curl -s -o /dev/null -w '%{http_code} %{url}\n'` over the list; for a video, `https://www.youtube.com/oembed?url=<video>` returns its title and channel, or 404 when it's gone. Use `curl -sL` (it follows every redirect, 308 included) with a browser user agent: a 403 from a publisher (science.org, many journals) means it blocks scripts, not that the link is dead, so for a DOI check where it redirects (`%{url_effective}`) and accept that. Check a paper's title and year through `export.arxiv.org/api/query?id_list=…` or `api.crossref.org/works?query.bibliographic=…`.
+- **Covers from Wikimedia Commons:** get each file's URL, size, licence and author in one call to `commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1920&titles=A|B|C`, then download with `curl -sL` and a user agent that names the tool and a URL (`yeraz-notes/1.0 (https://github.com/Alessandro-Schmidt/yeraz-notes)`), a few seconds apart: anonymous or rapid downloads get 429. Download every cover in the same script.
 - **Write every note in one call**: one script with a heredoc per file (or several file writes in one turn), then `check`, commit and push in a single command. Never re-read a file you just wrote.
 - **Plan in your head** for up to ~8 notes; show the plan only for bigger topics.
 - **Report in a few lines**: the hub's path, the notes' titles, the ghosts. Don't repeat the notes' content back.
